@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - QUANTUMLAYER_DEBUG=false
+      - QUANTUMLAYER_LOG_LEVEL=info
+    volumes:
+      - vault-data:/app/vault
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; r = httpx.get('http://localhost:8000/health'); r.raise_for_status()"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  vault-data:
